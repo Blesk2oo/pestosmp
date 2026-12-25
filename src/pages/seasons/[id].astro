@@ -1,0 +1,7 @@
+---
+/** One page for every season that is not the current one. */
+import SeasonPage from '../../components/season/SeasonPage.astro';
+import { otherSeasons } from '../../data/seasons';
+export const getStaticPaths = () => otherSeasons.map((season) => ({ params: { id: season.id }, props: { season } }));
+---
+<SeasonPage season={Astro.props.season} />

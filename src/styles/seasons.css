@@ -1,0 +1,40 @@
+.page{padding-top:var(--nav-h)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tag{color:var(--red-300);font-family:'Pixelify Sans',monospace}
+.season{position:relative;min-height:90svh;display:grid;align-items:end;overflow:clip;isolation:isolate}
+.season img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.season::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0b0a0a 5%,#0b0a0acc 40%,#0b0a0a33)}
+.season .wrap{padding-block:120px 70px}.season .wrap>p{max-width:52ch}
+.season h1,.season h2{font-size:clamp(3.5rem,13vw,10rem);margin:0}
+.item{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:40px;min-height:88svh;padding:60px max(20px,6vw);overflow:clip;background:radial-gradient(ellipse at 25% 70%,#2b1c05,#0b0a0a 65%)}
+.item.flip{grid-template-columns:1fr 1.3fr;background:radial-gradient(ellipse at 75% 80%,#3a0508,#0b0a0a 65%)}
+.item.flip .loot-stage{order:2}
+.item h2{font-size:clamp(2.4rem,5.5vw,5rem);line-height:1}
+.item ul{padding:0;list-style:none}.item li{padding:12px 0;border-top:1px solid #ffffff22;font-family:'JetBrains Mono',monospace}
+.loot-stage{position:relative;height:min(70vw,520px);display:grid;place-items:center}
+.float{position:relative;width:min(56vw,352px);aspect-ratio:1;z-index:1;animation:float 5s ease-in-out infinite}
+.sprite,.glint,.ball,.flames{position:absolute;image-rendering:pixelated}
+.sprite{inset:0;background:var(--img) 0 0/100% calc(var(--n)*100%);filter:drop-shadow(0 30px 24px #000a);animation:frames .6s steps(4,jump-none) infinite}
+.glint{inset:0;mask-image:var(--img);mask-size:100% 100%;background:repeating-linear-gradient(115deg,transparent 0 50px,#a855f799 80px,#d8b4fe66 95px,transparent 130px) 0 0/300% 300%;mix-blend-mode:screen;animation:glint 6s linear infinite}
+.flames{left:0;right:0;bottom:0;height:128px;z-index:0;width:384px;max-width:80%;margin-inline:auto;background:url(/items/fire_0.png) 0 0/128px 4096px repeat-x;animation:flame 1.6s steps(32) infinite;opacity:.85}
+.ball{width:80px;height:80px;left:60%;top:22%;z-index:2;opacity:0;background:url(/items/fire_charge.png) center/contain;filter:drop-shadow(0 0 22px #ff7a00);animation:shoot 4s ease-in infinite}
+.loot-stage b{position:absolute;bottom:18%;left:calc(18% + var(--k)*12%);width:6px;height:6px;background:#ffd35a;opacity:0;animation:rise 3.5s linear calc(var(--k)*.55s) infinite}
+.fx-fire b{background:#ff6a1a}
+@keyframes float{50%{transform:translateY(-18px) rotate(3deg)}}
+@keyframes frames{to{background-position:0 100%}}
+@keyframes glint{to{background-position:150% 150%}}
+@keyframes flame{to{background-position-y:-4096px}}
+@keyframes shoot{0%,45%{opacity:0;transform:scale(.3)}55%{opacity:1}85%,100%{opacity:0;transform:translate(26vw,-20vh) scale(1.4) rotate(300deg)}}
+@keyframes rise{20%{opacity:1}100%{opacity:0;transform:translateY(-280px)}}
+@supports (animation-timeline:view()){
+ .season img{animation:zoom linear both;animation-timeline:view()}
+ .loot-stage{animation:enter linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+}
+@keyframes zoom{from{transform:scale(1.2) translateY(-4%)}to{transform:scale(1)}}
+@keyframes enter{from{opacity:.1;transform:translateY(90px) scale(.85)}}
+.credit{text-align:center;padding:50px 20px}
+.credit img{width:96px;image-rendering:pixelated}
+@media(max-width:800px){.item,.item.flip{grid-template-columns:minmax(0,1fr)}.item.flip .loot-stage{order:0}.loot-stage b:nth-of-type(even){display:none}}
+@media(prefers-reduced-motion:reduce){.loot-stage,.loot-stage *,.season img{animation:none!important}}
+.item .tag{width:max-content;max-width:100%}
+.item.no-art{grid-template-columns:minmax(0,1fr);min-height:0}

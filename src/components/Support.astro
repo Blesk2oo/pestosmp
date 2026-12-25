@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import Copy from './Copy.astro';
+import { discordHref, hasDiscord } from '../config/server';
+const ext = {};
+const bugTemplate = 'Bug report\nEdition and version: \nWhat I was doing: \nWhat happened: \nWhat I expected: \nWhen it happened: \nScreenshot (if any): ';
+const rows = [
+  { icon: 'bug' as const, t: 'Bug reports', d: 'Glitches, broken features or anything that behaves strangely. Tell us what you did and what happened.', cta: 'Report a bug', copy: true },
+  { icon: 'wrench' as const, t: 'Technical support', d: "Trouble connecting, registering or logging in. Include your edition, version and the exact error message. Never include your password.", cta: 'Get help' },
+  { icon: 'question' as const, t: 'General questions', d: 'Anything about the server that the FAQ does not cover.', cta: 'Ask a question' },
+  { icon: 'people' as const, t: 'Community support', d: 'Find teammates and get tips from other players.', cta: 'Meet the community' },
+];
+---
+<section class="support" id="support" aria-labelledby="support-title">
+  <div class="wrap">
+    <h2 id="support-title" class="display reveal">Support</h2>
+    <p class="support-lede reveal">{hasDiscord ? 'Help happens on the Pesto SMP Discord.' : 'Help will happen on the Pesto SMP Discord. The invite is coming soon.'}</p>
+    <ul class="help">
+      {rows.map((r) => (
+        <li class="reveal">
+          <span class="help-icon"><Icon name={r.icon} size={28} /></span>
+          <h3>{r.t}</h3>
+          <p>{r.d}</p>
+          <div class="help-actions">
+            {r.copy && <Copy text={bugTemplate} label="Copy template for a bug report" visible="Copy template" />}
+            <a class="textlink" href={discordHref} {...ext}>{r.cta}<Icon name="arrow" size={18} /></a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

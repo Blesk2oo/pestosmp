@@ -1,0 +1,29 @@
+---
+const img = (n: string) => ({ src: `/images/${n}-1600.webp`, srcset: `/images/${n}-800.webp 800w, /images/${n}-1600.webp 1600w`, width: 1600, height: 1000, loading: 'lazy' as const, decoding: 'async' as const });
+---
+<section class="world" aria-labelledby="world-title">
+  <div class="wrap">
+    <h2 id="world-title" class="display reveal">Between the fights,<br />there is a world to run.</h2>
+
+    <article class="scene scene-team">
+      <figure data-par><img {...img('base')} sizes="(max-width: 900px) 100vw, 66vw" alt="Three players outside a walled wooden base lit by lanterns, red banners on the gate" /></figure>
+      <div class="scene-text reveal">
+        <h3>Build a team</h3>
+        <p>Raise walls, share a storeroom and watch each other's backs. A group is harder to pick off than a loner.</p>
+      </div>
+    </article>
+
+    <article class="scene scene-survive">
+      <figure data-par><img {...img('camp')} sizes="(max-width: 900px) 100vw, 54vw" alt="Two players at a campfire beside a tent and a mine entrance" /></figure>
+      <div class="scene-text reveal">
+        <h3>Survive first</h3>
+        <p>Mine, farm, gear up and find somewhere safe to sleep. Every good fight starts with good preparation.</p>
+      </div>
+    </article>
+
+    <div class="rivals reveal">
+      <h3>Make rivals. Or don't.</h3>
+      <p>Alliances, grudges, truces and betrayals come from the players. What you do with your neighbours is the part no one can script.</p>
+    </div>
+  </div>
+</section>

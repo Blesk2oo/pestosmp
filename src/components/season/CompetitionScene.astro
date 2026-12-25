@@ -1,0 +1,68 @@
+---
+import type { Item } from '../../data/seasons';
+import ItemSprite from './ItemSprite.astro';
+interface Props { item: Item; kicker: string }
+const { item, kicker } = Astro.props;
+const face = (n: string) => `/items/head_${n}.png`;
+// Invited players, arriving from all sides: [skin, start x, start y] in % of the board.
+const guests: [string, number, number][] = [
+  ['alex', -8, 8], ['ari', 108, 14], ['kai', -12, 52], ['noor', 112, 58], ['sunny', 6, 104],
+  ['zuri', 94, 108], ['efe', 30, -12], ['makena', 72, -10], ['steve', 50, 112],
+];
+// Illustration only: three competitors and the players each one brought. No real names or numbers.
+const racers = [
+  { face: 'alex', invited: ['ari', 'sunny'] },
+  { face: 'steve', invited: ['kai', 'noor', 'zuri', 'efe', 'makena'], wins: true },
+  { face: 'ari', invited: ['noor', 'alex', 'kai'] },
+];
+---
+<section class:list={['scene-s', 'sc-comp', `theme-${item.theme ?? 'red'}`]} id={item.id} data-scene aria-labelledby={`${item.id}-h`} tabindex="-1">
+  <div class="stage-s comp">
+    <div class="comp-text">
+      <p class="kicker">{kicker}</p>
+      <h2 id={`${item.id}-h`} class="display">{item.name}</h2>
+      <div class="beats-s">
+        <div class="bt tl" style="--a:-1;--b:.24">
+          {item.description && <p class="lead">{item.description}</p>}
+        </div>
+        <div class="bt tl" style="--a:.27;--b:.48">
+          <h3>Bring players in</h3>
+          <p>There is no recipe for this one. Invite players to Pesto SMP.</p>
+        </div>
+        <div class="bt tl" style="--a:.51;--b:.73">
+          <h3>The race</h3>
+          <p>Every player you bring counts towards your total. Most invites takes the lead.</p>
+        </div>
+        <div class="bt tl" style="--a:.77">
+          <h3>One winner</h3>
+          <p>{item.acquisition!.summary}</p>
+          {item.attributes && <ul class="attrs">{item.attributes.map((a) => <li>{a}</li>)}</ul>}
+        </div>
+      </div>
+    </div>
+
+    <div class="board" data-flow aria-hidden="true">
+      <div class="hub tl" style="--a:.22;--d:.08;--b:.5">
+        <img src="/branding/pesto-smp-icon.svg" alt="" width="96" height="96" loading="lazy" />
+        <span>Pesto SMP</span>
+      </div>
+      {guests.map(([n, x, y], i) => (
+        <img class="guest tl" src={face(n)} alt="" width="48" height="48" loading="lazy"
+          style={`--a:${(0.25 + i * 0.017).toFixed(3)};--d:.1;--x:${x - 50};--y:${y - 50}`} />
+      ))}
+      <div class="race">
+        {racers.map((r, i) => (
+          <div class:list={['racer', 'tl', r.wins && 'wins']} style={`--a:${(0.5 + i * 0.015).toFixed(3)};--d:.07`}>
+            <div class="stack">
+              {r.invited.map((n, k) => <img class="tl" src={face(n)} alt="" width="40" height="40" loading="lazy" style={`--a:${(0.54 + k * 0.032).toFixed(3)};--d:.05`} />)}
+            </div>
+            <img class="leader" src={face(r.face)} alt="" width="64" height="64" loading="lazy" />
+          </div>
+        ))}
+      </div>
+      <div class="burst tl" style="--a:.83;--d:.1">{Array.from({ length: 12 }, (_, k) => <i style={`--k:${k}`} />)}</div>
+      <div class="prize tl" style="--a:.73;--d:.13"><ItemSprite item={item} /></div>
+      <p class="illus">Illustration</p>
+    </div>
+  </div>
+</section>

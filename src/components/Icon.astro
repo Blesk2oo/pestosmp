@@ -1,0 +1,18 @@
+---
+interface Props { name: 'copy' | 'check' | 'arrow' | 'chat' | 'menu' | 'close' | 'bug' | 'wrench' | 'question' | 'people' | 'plus'; size?: number }
+const { name, size = 20 } = Astro.props;
+const paths: Record<Props['name'], string> = {
+  copy: '<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.500A2.500 2.500 0 0 0 12.500 4h-6A2.500 2.500 0 0 0 4 6.500v6A2.500 2.500 0 0 0 6.500 15H9"/>',
+  check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  chat: '<path d="M5 5h14a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 19 17h-7l-4.500 3.500V17H5a1.500 1.500 0 0 1-1.500-1.500v-9A1.500 1.500 0 0 1 5 5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/>',
+  menu: '<path d="M4 8h16M4 16h16"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  bug: '<rect x="8" y="8" width="8" height="11" rx="4"/><path d="M9.500 8a2.500 2.500 0 0 1 5 0M4 13h4m8 0h4M5 20l3.500-2.500M19 20l-3.500-2.500M5 7l3.500 3M19 7l-3.500 3"/>',
+  wrench: '<path d="M14.500 6.500a4 4 0 0 0 5 5l-8.700 8.700a2.200 2.200 0 0 1-3.100-3.100l8.700-8.700a4 4 0 0 1 4-5.300l-2.800 2.800 2.500 2.500 2.800-2.800"/>',
+  question: '<circle cx="12" cy="12" r="8.500"/><path d="M9.700 9.500a2.400 2.400 0 1 1 3.300 2.300c-.7.300-1 .9-1 1.700M12 16.500h.01"/>',
+  people: '<circle cx="9" cy="9" r="3"/><path d="M3.500 19c.6-3 2.800-4.500 5.500-4.500s4.900 1.500 5.500 4.500M16 6.500a3 3 0 0 1 0 5.500m1.500 2.800c1.600.7 2.600 2.100 3 4.200"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+};
+---
+<svg class="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={paths[name]} />

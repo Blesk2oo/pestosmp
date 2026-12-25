@@ -1,0 +1,24 @@
+---
+import Copy from './Copy.astro';
+import { server, discordHref, hasDiscord } from '../config/server';
+const ext = {};
+---
+<footer class="footer">
+  <div class="cta">
+    <img src="/images/world-1600.webp" srcset="/images/world-960.webp 960w, /images/world-1600.webp 1600w" sizes="(max-aspect-ratio: 16/9) 900px, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="" />
+    <div class="cta-in wrap reveal">
+      <h2 class="display">Your first ten hearts<br />are waiting.</h2>
+      <div class="hero-actions">
+        <a class="btn btn-red" href="/how-to-join">Join Pesto SMP</a>
+        <Copy text={server.ip} label={`Copy server IP ${server.ip}`} visible={server.ip} class="copy-ip mono" />
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot">
+    <a href="/" aria-label="Pesto SMP, back to top"><img class="foot-logo" src="/branding/pesto-smp-logo.svg" alt="" width="906" height="176" loading="lazy" /></a>
+    <nav aria-label="Footer">
+      <a href="/#about">About</a><a href="/#gameplay">Gameplay</a><a href="/how-to-join">How to Join</a><a href="/seasons">Seasons &amp; Events</a><a href="/#status">Server Status</a><a href="/rules">Rules</a><a href="/faq">FAQ</a><a href="/support">Support</a><a href={discordHref} {...ext}>Discord</a>
+    </nav>
+    <p>Pesto SMP is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.</p>
+  </div>
+</footer>

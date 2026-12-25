@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import Copy from './Copy.astro';
+import { server, discordHref, hasDiscord } from '../config/server';
+const set = (n: string) => `/images/hero-${n}-960.webp 960w, /images/hero-${n}-1600.webp 1600w, /images/hero-${n}-2560.webp 2560w`;
+// object-fit: cover makes the 16:9 art wider than the screen on tall viewports.
+const sizes = '(max-aspect-ratio: 16/9) 178vh, 100vw';
+const ext = {};
+---
+<section class="hero" id="top" data-pin aria-labelledby="hero-title">
+  <div class="hero-stage">
+    <div class="hero-art">
+      <img class="layer layer-bg" src="/images/hero-bg-1600.webp" srcset={set('bg')} sizes={sizes} width="2560" height="1440" fetchpriority="high" alt="Minecraft-style landscape at dusk: a fortress with red banners above a river valley, mountains behind" />
+      <img class="layer layer-mid" src="/images/hero-mid-1600.webp" srcset={set('mid')} sizes={sizes} width="2560" height="1440" fetchpriority="high" alt="" />
+      <img class="layer layer-fg" src="/images/hero-fg-1600.webp" srcset={set('fg')} sizes={sizes} width="2560" height="1440" fetchpriority="high" alt="" />
+    </div>
+    <div class="hero-shade"></div>
+
+    <div class="hero-copy wrap">
+      <img class="hero-logo" src="/branding/pesto-smp-logo.svg" alt="Pesto SMP" width="906" height="176" />
+      <h1 id="hero-title">Every fight<br />moves <em>hearts.</em></h1>
+      <p class="hero-lede">A Lifesteal survival server. Build, team up and fight, knowing the winner walks away stronger.</p>
+      <div class="hero-actions">
+        <a class="btn btn-red" href="/how-to-join">Join the server<Icon name="arrow" /></a>
+        <a class="btn btn-ghost" href={discordHref} {...ext}><Icon name="chat" />Discord</a>
+      </div>
+      <div class="hero-ip">
+        <span class="ip-label">Server IP</span>
+        <code class="mono">{server.ip}</code>
+        <Copy text={server.ip} label={`Copy server IP ${server.ip}`} />
+      </div>
+      <p class="hero-compat">Java {server.javaVersion} and Bedrock. Cracked Java clients welcome.</p>
+    </div>
+
+    <div class="hero-second" aria-hidden="true">
+      <p>Win a fight.<br /><em>Take their strength.</em></p>
+    </div>
+    <div class="hero-cue" aria-hidden="true"><span></span></div>
+  </div>
+</section>

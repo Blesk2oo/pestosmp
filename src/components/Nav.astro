@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import { discordHref, hasDiscord } from '../config/server';
+const links = [
+  ['/#about', 'About'], ['/seasons', 'Seasons'], ['/#status', 'Server Status'], ['/rules', 'Rules'],
+  ['/how-to-join', 'Join'], ['/faq', 'FAQ'], ['/support', 'Support'],
+];
+const ext = {};
+const path = Astro.url.pathname.replace(/\/$/, '');
+const here = (id: string) => (path === id || (id === '/seasons' && path.startsWith('/seasons/')) ? 'page' : undefined);
+---
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" data-nav>
+  <div class="nav-in">
+    <a class="nav-logo" href="/" aria-label="Pesto SMP, back to top">
+      <img src="/branding/pesto-smp-logo.svg" alt="" width="906" height="176" />
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      {links.map(([id, label]) => <a href={id} aria-current={here(id)}>{label}</a>)}
+    </nav>
+    <a class="btn btn-red btn-sm nav-discord" href={discordHref} {...ext}><Icon name="chat" size={18} />Discord</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <span class="when-closed"><Icon name="menu" size={26} /></span><span class="when-open"><Icon name="close" size={26} /></span>
+    </button>
+  </div>
+  <nav class="menu" id="menu" aria-label="Mobile">
+    <div class="menu-in">
+      {links.map(([id, label], i) => <a href={id} style={`--i:${i}`}>{label}</a>)}
+      <a class="btn btn-red" style={`--i:${links.length}`} href={discordHref} {...ext}><Icon name="chat" />Discord</a>
+    </div>
+  </nav>
+</header>

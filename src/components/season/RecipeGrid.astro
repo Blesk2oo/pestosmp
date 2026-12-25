@@ -1,0 +1,33 @@
+---
+/**
+ * Minecraft-style 3x3 grid. With `animate`, ingredients fly in as --p goes from `from` to `to`:
+ * the most common ingredient first, the centre slot last.
+ */
+import { ingredients } from '../../data/ingredients';
+import ItemSprite from './ItemSprite.astro';
+import type { Item } from '../../data/seasons';
+interface Props { item: Item; animate?: boolean; from?: number; to?: number }
+const { item, animate = false, from = 0.08, to = 0.6 } = Astro.props;
+const slots = item.acquisition!.recipe!.flat();
+const total = (id: string) => slots.filter((s) => s === id).length;
+const order = slots.map((id, i) => ({ id, i })).filter((s) => s.id)
+  .sort((a, b) => Number(a.i === 4) - Number(b.i === 4) || total(b.id!) - total(a.id!) || a.i - b.i);
+const step = (to - from) / Math.max(1, order.length);
+const rank = new Map(order.map((s, n) => [s.i, n]));
+const where = ['top left', 'top middle', 'top right', 'middle left', 'centre', 'middle right', 'bottom left', 'bottom middle', 'bottom right'];
+// Where each ingredient flies in from, per slot.
+const start = [[-1.6, -1.2], [0, -2.2], [1.6, -1.2], [-2.4, 0], [0, 2.6], [2.4, 0], [-1.6, 1.4], [0, 2.4], [1.6, 1.4]];
+const label = `Crafting recipe for ${item.name}: ` + slots.map((id, i) => `${where[i]}: ${id ? ingredients[id].name : 'empty'}`).join(', ') + `. Result: ${item.name}.`;
+---
+<div class:list={['craft', animate && 'craft-anim']} role="img" aria-label={label}>
+  <div class="craft-grid" aria-hidden="true">
+    {slots.map((id, i) => (
+      <span class="slot" data-slot={id ?? ''} title={id ? ingredients[id].name : undefined}>
+        {id && <img class="ing" src={ingredients[id].image} alt="" width="64" height="64"
+          style={animate ? `--a:${(from + rank.get(i)! * step).toFixed(3)};--d:${(step * 1.5).toFixed(3)};--x:${start[i][0]};--y:${start[i][1]}` : undefined} />}
+      </span>
+    ))}
+  </div>
+  <span class="craft-arrow" aria-hidden="true"><i /></span>
+  <span class="slot slot-result" aria-hidden="true"><ItemSprite item={item} /></span>
+</div>

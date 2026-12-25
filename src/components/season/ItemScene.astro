@@ -1,0 +1,13 @@
+---
+/** Picks the scene for an item. To add an animation: write a component and list it here. */
+import type { Item } from '../../data/seasons';
+import CraftingScene from './CraftingScene.astro';
+import CompetitionScene from './CompetitionScene.astro';
+import RevealScene from './RevealScene.astro';
+interface Props { item: Item; kicker: string }
+const { item } = Astro.props;
+const scenes = { crafting: CraftingScene, competition: CompetitionScene, reveal: RevealScene };
+const kind = item.animation ?? (item.acquisition?.recipe ? 'crafting' : item.acquisition?.kind === 'competition' ? 'competition' : 'reveal');
+const Scene = scenes[kind];
+---
+<Scene {...Astro.props} />

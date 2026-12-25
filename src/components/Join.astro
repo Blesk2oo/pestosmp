@@ -1,0 +1,46 @@
+---
+import McScreen from './McScreen.astro';
+import { javaSteps, bedrockSteps } from '../data/tutorial';
+const editions = [
+  { id: 'java', label: 'Java Edition', steps: javaSteps, note: '' },
+  { id: 'bedrock', label: 'Bedrock Edition', steps: bedrockSteps, note: 'Phones, tablets and Windows can add servers. Consoles usually do not show the Add Server button.' },
+];
+---
+<section class="join" id="join" aria-labelledby="join-title">
+  <div class="wrap">
+    <div class="join-head">
+      <h2 id="join-title" class="display">How to join</h2>
+      <p>Pick your edition. Six short steps and you are in the world.</p>
+      <div class="edition" role="tablist" aria-label="Minecraft edition">
+        {editions.map((e, i) => (
+          <button type="button" role="tab" id={`tab-${e.id}`} aria-controls={`panel-${e.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{e.label}</button>
+        ))}
+      </div>
+    </div>
+
+    {editions.map((e, i) => (
+      <div class="panel" role="tabpanel" id={`panel-${e.id}`} aria-labelledby={`tab-${e.id}`} data-first={i === 0}>
+        <h3 class="panel-name">{e.label}</h3>
+        {e.note && <p class="note">{e.note}</p>}
+        <div class="tour">
+          <ol class="steps">
+            {e.steps.map((s, n) => (
+              <li class:list={['step', n === 0 && 'is-on']}>
+                <span class="step-n mono" aria-hidden="true">{n + 1}</span>
+                <div class="step-text"><h4>{s.title}</h4><p>{s.body}</p></div>
+                <div class="step-shot"><McScreen screen={s.screen} alt={s.alt} /></div>
+              </li>
+            ))}
+          </ol>
+          <div class="stage" aria-hidden="true">
+            <div class="stage-box">
+              {e.steps.map((s, n) => <div class:list={['frame', n === 0 && 'is-on']}><McScreen screen={s.screen} alt={s.alt} /></div>)}
+              <div class="progress">{e.steps.map((_, n) => <span class:list={[n === 0 && 'is-on']}></span>)}</div>
+              <p class="stage-cap">Step <b data-stepnum>1</b> of {e.steps.length}. Illustration, your menus may look a little different.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

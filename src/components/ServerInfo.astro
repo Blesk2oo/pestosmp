@@ -1,0 +1,25 @@
+---
+import Copy from './Copy.astro';
+import { server, hasDiscord } from '../config/server';
+const port = server.bedrockPort;
+const specs = [
+  ['Java Edition', server.javaVersion, 'Supported'],
+  ['Bedrock Edition', 'Keep it updated', 'Supported'],
+  ['Cracked Java', 'Offline-mode clients', 'Supported'],
+  ['Bedrock port', port ? String(port) : 'Not published yet', port ? '' : hasDiscord ? 'Ask on Discord' : 'Coming soon'],
+];
+---
+<section class="info" id="server" aria-labelledby="info-title">
+  <div class="wrap">
+    <h2 id="info-title" class="info-title">Server address</h2>
+    <div class="bigip reveal">
+      <code class="mono">mc.<wbr />pestosmp.<wbr />qd.je</code>
+      <Copy text={server.ip} label={`Copy IP ${server.ip}`} visible="Copy IP" class="copy-big" />
+    </div>
+    <dl class="specs">
+      {specs.map(([k, v, s]) => (
+        <div class="spec reveal"><dt>{k}</dt><dd><strong class="mono">{v}</strong>{s && <span>{s}</span>}</dd></div>
+      ))}
+    </dl>
+  </div>
+</section>

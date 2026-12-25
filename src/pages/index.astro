@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Hearts from '../components/Hearts.astro';
+import World from '../components/World.astro';
+import ServerInfo from '../components/ServerInfo.astro';
+import Status from '../components/Status.astro';
+import Community from '../components/Community.astro';
+import SeasonHero from '../components/SeasonHero.astro';
+import Items from '../components/Items.astro';
+import { currentSeason } from '../data/seasons';
+import '../styles/seasons.css';
+import Footer from '../components/Footer.astro';
+---
+<Base title="Pesto SMP | Minecraft Lifesteal survival server" description="Pesto SMP is a Minecraft Lifesteal SMP for Java 26.3 and Bedrock. Server IP: mc.pestosmp.qd.je. Survive, team up and fight for hearts.">
+  <script is:inline slot="head">
+    { const p = { '#rules': '/rules', '#join': '/how-to-join', '#faq': '/faq', '#support': '/support' }[location.hash]; if (p) location.replace(p); }
+  </script>
+  <Nav />
+  <main id="main">
+    <Hero />
+    <About />
+    <Hearts />
+    <World />
+    <Status />
+    <ServerInfo />
+    <SeasonHero />
+    <Items season={currentSeason} />
+    <p class="credit">Why “Pesto”? The server is named after Pestopasta, a player on Unstable SMP.</p>
+    <Community />
+  </main>
+  <Footer />
+</Base>

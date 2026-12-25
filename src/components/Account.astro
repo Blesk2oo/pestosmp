@@ -1,0 +1,58 @@
+---
+import Copy from './Copy.astro';
+import { hasDiscord } from '../config/server';
+const fast = [
+  { t: 'Register and log in first', d: 'Join as usual and get into the world with your password.' },
+  { t: 'Type the premium command', d: 'In chat, send /premium. You get a warning that only the owner of the paid account should use it.', cmd: '/premium' },
+  { t: 'Confirm it', d: 'Send /premium a second time. You may be disconnected, which is expected.', cmd: '/premium' },
+  { t: 'Rejoin', d: 'Connect again with the official launcher, signed in to that account. FastLogin checks it with Mojang, and from then on it should log you in for you.' },
+];
+---
+<section class="account" id="account" aria-labelledby="account-title">
+  <div class="wrap">
+    <div class="account-head reveal">
+      <h2 id="account-title" class="display">Your first login</h2>
+      <p>The server protects your name with a password. Type these in the game chat.</p>
+    </div>
+
+    <div class="cmds">
+      <article class="cmd reveal">
+        <h3>First visit: register</h3>
+        <div class="code"><code class="mono">/register &lt;password&gt; &lt;password&gt;</code><Copy text="/register " label="Copy the register command" /></div>
+        <p>Replace both placeholders with the same new password. Do not type the angle brackets.</p>
+        <p class="example">Example: <code class="mono">/register MySecurePassword MySecurePassword</code></p>
+      </article>
+      <article class="cmd reveal">
+        <h3>Every visit after: log in</h3>
+        <div class="code"><code class="mono">/login &lt;password&gt;</code><Copy text="/login " label="Copy the login command" /></div>
+        <p>Use the password you registered with.</p>
+        <p class="example">Example: <code class="mono">/login MySecurePassword</code></p>
+      </article>
+    </div>
+    <p class="safety reveal"><strong>Keep your password to yourself.</strong> Don't reuse the example or your email password, and never share it in chat or on Discord. Staff don't need it to help you. The copy buttons copy only the command, so you can type your password after it.</p>
+
+    <div class="fast" id="fastlogin">
+      <div class="fast-intro reveal">
+        <h3>Optional: log in automatically</h3>
+        <p>Pesto SMP has <strong>FastLogin</strong>. If you own a paid Java Edition account, it can log you in without typing your password each time.</p>
+        <dl class="who">
+          <div><dt>Paid Java account</dt><dd>Can use automatic login. Follow the four steps.</dd></div>
+          <div><dt>Cracked client</dt><dd><strong>Do not run /premium.</strong> Your name would be checked as a paid account and you could be locked out. Keep using /login.</dd></div>
+          <div><dt>Bedrock</dt><dd>Automatic login is not confirmed for Bedrock here. Register or log in if asked.</dd></div>
+        </dl>
+      </div>
+      <ol class="fast-steps">
+        {fast.map((s) => (
+          <li class="reveal">
+            <h4>{s.t}</h4>
+            <p>{s.d}</p>
+            {s.cmd && <div class="code"><code class="mono">{s.cmd}</code><Copy text={s.cmd} label={`Copy ${s.cmd}`} /></div>}
+          </li>
+        ))}
+        <li class="after reveal">
+          <p><strong>Changed your mind, or locked out?</strong> While you are in game, <code class="mono">/cracked</code> switches automatic login off, if the server lets players use it. If you can't get in at all, or a command says you don't have permission, ask staff{hasDiscord ? ' on Discord' : ''}.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+---
+import { rules } from '../data/rules';
+const draft = rules.some((r) => r.placeholder);
+---
+<section class="rules" id="rules" aria-labelledby="rules-title">
+  <div class="wrap rules-grid">
+    <div class="rules-side">
+      <h2 id="rules-title" class="display">Rules</h2>
+      <nav aria-label="Rule categories">
+        {rules.map((r) => <a href={`#rules-${r.id}`} data-rulelink>{r.title}</a>)}
+      </nav>
+    </div>
+    <div class="rules-body">
+      {rules.map((r) => (
+        <article id={`rules-${r.id}`} class="rule reveal" tabindex="-1">
+          <h3>{r.title}{r.placeholder && <span class="tag">Draft</span>}</h3>
+          <ol>{r.items.map((t) => <li class={r.placeholder ? 'ph' : ''}>{t}</li>)}</ol>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

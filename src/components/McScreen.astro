@@ -1,0 +1,75 @@
+---
+import { server } from '../config/server';
+import type { Screen } from '../data/tutorial';
+interface Props { screen: Screen; alt: string }
+const { screen, alt } = Astro.props;
+const port = server.bedrockPort ? String(server.bedrockPort) : 'not published yet';
+const addr = screen.startsWith('b') ? server.bedrockAddress : server.ip;
+---
+<div class:list={['mc', `mc-${screen[0]}`]} role="img" aria-label={`Illustration: ${alt}`}>
+  <div class="mc-in" aria-hidden="true">
+    {screen === 'j-launcher' && (
+      <div class="launcher">
+        <p class="mc-head">Minecraft: Java Edition</p>
+        <div class="launcher-art"></div>
+        <div class="launcher-bar"><span class="field hot">Release {server.javaVersion}</span><span class="play">Play</span></div>
+      </div>
+    )}
+    {screen === 'j-title' && (
+      <div class="title">
+        <img src="/branding/pesto-smp-icon.svg" alt="" class="title-mark" loading="lazy" />
+        <span class="mbtn">Singleplayer</span><span class="mbtn hot">Multiplayer</span><span class="mbtn">Options...</span><span class="mbtn">Quit Game</span>
+      </div>
+    )}
+    {(screen === 'j-servers' || screen === 'j-address') && (
+      <div class="list">
+        <p class="mc-head">Play Multiplayer</p>
+        <div class="rows">
+          {screen === 'j-address'
+            ? <div class="row sel"><img src="/branding/pesto-smp-icon.svg" alt="" loading="lazy" /><span><b>Pesto SMP</b><i>{server.ip}</i></span></div>
+            : <p class="empty">Scanning for games on your network</p>}
+        </div>
+        <div class="bar"><span class:list={['mbtn', screen === 'j-address' && 'hot']}>Join Server</span><span class="mbtn">Direct Connection</span><span class:list={['mbtn', screen === 'j-servers' && 'hot']}>Add Server</span></div>
+      </div>
+    )}
+    {screen === 'j-add' && (
+      <div class="form">
+        <p class="mc-head">Edit Server Info</p>
+        <label>Server Name</label><span class="field">Pesto SMP</span>
+        <label>Server Address</label><span class="field hot">{server.ip}<u></u></span>
+        <span class="mbtn">Done</span><span class="mbtn">Cancel</span>
+      </div>
+    )}
+    {screen === 'b-title' && (
+      <div class="title">
+        <img src="/branding/pesto-smp-icon.svg" alt="" class="title-mark" loading="lazy" />
+        <span class="bbtn hot">Play</span><span class="bbtn">Settings</span><span class="bbtn">Marketplace</span>
+      </div>
+    )}
+    {(screen === 'b-play' || screen === 'b-servers' || screen === 'b-address') && (
+      <div class="list">
+        <div class="tabs-mc"><span class:list={[screen === 'b-play' && 'on']}>Worlds</span><span>Realms</span><span class:list={[screen !== 'b-play' && 'on', screen === 'b-play' && 'hot']}>Servers</span></div>
+        <div class="rows">
+          {screen === 'b-play' && <p class="empty">Your worlds</p>}
+          {screen === 'b-servers' && <span class="bbtn hot wide">Add Server</span>}
+          {screen === 'b-address' && <div class="row sel hot"><img src="/branding/pesto-smp-icon.svg" alt="" loading="lazy" /><span><b>Pesto SMP</b><i>{addr}</i></span></div>}
+        </div>
+      </div>
+    )}
+    {screen === 'b-add' && (
+      <div class="form">
+        <p class="mc-head">Add External Server</p>
+        <label>Server Name</label><span class="field">Pesto SMP</span>
+        <label>Server Address</label><span class="field hot">{addr}</span>
+        <label>Port</label><span class="field hot">{port}<u></u></span>
+        <span class="bbtn">Save</span>
+      </div>
+    )}
+    {(screen === 'j-done' || screen === 'b-done') && (
+      <div class="game">
+        <div class="crosshair"></div>
+        <div class="chat"><p>Pesto SMP: please register to continue</p><p class="input">/register &lt;password&gt; &lt;password&gt;<u></u></p></div>
+      </div>
+    )}
+  </div>
+</div>

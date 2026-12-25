@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+interface Props { text: string; label: string; visible?: string; class?: string }
+const { text, label, visible = 'Copy', class: cls = '' } = Astro.props;
+---
+<button type="button" class:list={['copy', cls]} data-copy={text} aria-label={label}>
+  <span class="copy-idle"><Icon name="copy" size={18} /><span>{visible}</span></span>
+  <span class="copy-done" aria-hidden="true"><Icon name="check" size={18} /><span>Copied</span></span>
+  <span class="copy-fail" aria-hidden="true">Copy by hand</span>
+</button>

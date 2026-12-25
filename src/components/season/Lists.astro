@@ -1,0 +1,64 @@
+---
+/** The quick-readable version. Built from the same data as the scenes, with no scroll effects. */
+import { statusLabel, type Season } from '../../data/seasons';
+import { ingredients } from '../../data/ingredients';
+import ItemSprite from './ItemSprite.astro';
+import RecipeGrid from './RecipeGrid.astro';
+interface Props { season: Season }
+const { season } = Astro.props;
+const items = season.items ?? [];
+const events = season.events ?? [];
+---
+{items.length > 0 && (
+  <section class="list-s" id="items" aria-labelledby="items-title" tabindex="-1">
+    <div class="wrap">
+      <h2 id="items-title" class="display">{season.name} special items</h2>
+      <ul class="ilist">
+        {items.map((it) => (
+          <li class:list={[`theme-${it.theme ?? 'red'}`, !it.image && 'no-art']}>
+            <ItemSprite item={it} class="sp-list" />
+            <div class="ilist-text">
+              <h3>{it.name}</h3>
+              {it.description && <p>{it.description}</p>}
+              {it.acquisition && <p class="how"><b>How to get it</b>{it.acquisition.summary}</p>}
+              {it.attributes && <ul class="attrs">{it.attributes.map((a) => <li>{a}</li>)}</ul>}
+            </div>
+            {it.acquisition?.recipe && (
+              <div class="ilist-recipe">
+                <RecipeGrid item={it} />
+                <table>
+                  <caption>Recipe, slot by slot</caption>
+                  <tbody>{it.acquisition.recipe.map((row, r) => <tr><th scope="row">{['Top', 'Middle', 'Bottom'][r]}</th>{row.map((id) => <td>{id ? ingredients[id].name : 'Empty'}</td>)}</tr>)}</tbody>
+                </table>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+{events.length > 0 && (
+  <section class="list-s" id="events" aria-labelledby="events-title" tabindex="-1">
+    <div class="wrap">
+      <h2 id="events-title" class="display">{season.name} events</h2>
+      <ul class="elist">
+        {events.map((e) => (
+          <li>
+            <div class="elist-when mono">{e.date && <span>{e.date}</span>}{e.time && <span>{e.time}</span>}</div>
+            <div>
+              <h3>{e.name}</h3>
+              <p>{e.summary}</p>
+              {e.participation && <p class="sub">How to take part: {e.participation}</p>}
+              {e.rewards && <p class="sub">{e.rewards.length > 1 ? 'Rewards' : 'Reward'}: {e.rewards.join(', ')}</p>}
+            </div>
+            <div class="elist-tag">
+              {e.status && <span class:list={['state', `state-${e.status}`]}>{statusLabel[e.status]}</span>}
+              {e.category && <span>{e.category}</span>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

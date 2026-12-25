@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+import { faq } from '../data/faq';
+---
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <h2 id="faq-title" class="display reveal">Questions,<br />answered.</h2>
+    <div class="qa-list">
+      {faq.map((f, i) => (
+        <div class="qa">
+          <h3><button type="button" aria-expanded="false" aria-controls={`a-${i}`} id={`q-${i}`}><span>{f.q}</span><Icon name="plus" /></button></h3>
+          <div class="a" id={`a-${i}`} role="region" aria-labelledby={`q-${i}`}><div><p>{f.a}</p></div></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

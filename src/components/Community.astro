@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import { server, hasDiscord } from '../config/server';
+---
+<section class="community" id="community" aria-labelledby="community-title" tabindex="-1">
+  <div class="wrap community-in">
+    <div class="reveal">
+      <h2 id="community-title" class="display">The server keeps talking after you log off.</h2>
+      {hasDiscord ? (
+        <a class="btn btn-light" href={server.discordUrl} target="_blank" rel="noopener noreferrer"><Icon name="chat" />Join our Discord</a>
+      ) : (
+        <p class="soon"><Icon name="chat" />The Discord invite is coming soon.</p>
+      )}
+    </div>
+    <ul class="perks reveal">
+      <li><b>Connect</b><span>Meet the community and find a team.</span></li>
+      <li><b>Get support</b><span>Ask for help with joining or logging in.</span></li>
+      <li><b>Report bugs</b><span>Tell us what broke so it can be fixed.</span></li>
+      <li><b>Announcements</b><span>Hear about server news first.</span></li>
+      <li><b>Events</b><span>Know when something is happening.</span></li>
+    </ul>
+  </div>
+</section>

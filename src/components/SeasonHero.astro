@@ -1,0 +1,15 @@
+---
+import { currentSeason as s } from '../data/seasons';
+const { level = 'h2' } = Astro.props;
+const H = level as 'h1' | 'h2';
+---
+<section class="season" id="season">
+  {s.art && <img src={s.art} alt="" loading="lazy" />}
+  <div class="wrap reveal">
+    <p class="tag">Current season</p>
+    <H class="display">{s.name}</H>
+    {s.description && <p>{s.description}</p>}
+    <p>Pesto SMP is played in seasons of roughly 1–2 months. Each brings new goals, events and special items.</p>
+    <a class="btn btn-red" href="/seasons">Explore {s.name}</a>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+---
+import type { Picture } from '../../data/seasons';
+interface Props { pictures: Picture[]; label: string }
+const { pictures, label } = Astro.props;
+---
+{pictures.length > 0 && (
+  <ul class="gallery" aria-label={label} tabindex="0">
+    {pictures.map((g) => (
+      <li class="reveal">
+        <figure>
+          <img src={g.src} srcset={g.small ? `${g.small} 800w, ${g.src} 1600w` : undefined} sizes="(max-width: 700px) 85vw, 520px" alt={g.alt} width="1600" height="900" loading="lazy" decoding="async" />
+          {g.caption && <figcaption>{g.caption}</figcaption>}
+        </figure>
+      </li>
+    ))}
+  </ul>
+)}

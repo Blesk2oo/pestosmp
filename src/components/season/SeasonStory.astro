@@ -1,0 +1,66 @@
+---
+import { seasons, seasonPath, statusLabel, type Season } from '../../data/seasons';
+import ItemScene from './ItemScene.astro';
+import ItemSprite from './ItemSprite.astro';
+import EventScene from './EventScene.astro';
+import Lists from './Lists.astro';
+interface Props { season: Season }
+const { season: s } = Astro.props;
+const items = s.items ?? [];
+const events = s.events ?? [];
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const counts = [items.length && plural(items.length, 'special item'), events.length && plural(events.length, 'event')].filter(Boolean).join(' and ');
+// Crafted items that no event is about still get a pointer from the events chapter.
+const crafted = items.filter((i) => i.acquisition?.recipe && !events.some((e) => e.itemId === i.id));
+let features = 0;
+---
+<div class="story">
+  <section class="scene-s sc-intro" data-scene data-intro aria-labelledby="season-title">
+    <div class="stage-s intro">
+      {s.art && <img class="intro-art" src={s.art} alt="" width="1600" height="900" fetchpriority="high" />}
+      <div class="intro-shade"></div>
+      <div class="intro-copy wrap">
+        <p class="kicker">Seasons &amp; Events{s.status && ` · ${statusLabel[s.status]}`}</p>
+        <h1 id="season-title" class="intro-title">{s.name}</h1>
+        {s.description && <p class="lead">{s.description}</p>}
+        {(s.start || s.end) && <p class="mono">{[s.start, s.end].filter(Boolean).join(' to ')}</p>}
+        {(items.length > 0 || events.length > 0) && (
+          <p class="jump">
+            {items.length > 0 && <a class="btn btn-red" href="#items">Item list</a>}
+            {events.length > 0 && <a class="btn btn-ghost" href="#events">Event list</a>}
+          </p>
+        )}
+      </div>
+      {items.length > 0 && (
+        <div class="intro-loot" aria-hidden="true">
+          <p>{counts}</p>
+          <div>{items.filter((i) => i.image).slice(0, 5).map((it) => <figure><ItemSprite item={it} /><figcaption>{it.name}</figcaption></figure>)}</div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {items.map((it, i) => <ItemScene item={it} kicker={`${s.name} · Special item ${i + 1} of ${items.length}`} />)}
+
+  {events.length > 0 && (
+    <>
+      <div class="bridge" data-scene="pass">
+        <div class="wrap">
+          <h2><span>{s.name}</span> <span>events</span></h2>
+          {crafted.length > 0 && <p>Also this season, by crafting: {crafted.map((c, i) => <>{i > 0 && ', '}<a href={`#${c.id}`}>{c.name} recipe</a></>)}.</p>}
+        </div>
+      </div>
+      {events.map((e) => <EventScene event={e} item={items.find((i) => i.id === e.itemId)} flip={e.presentation !== 'portal' && features++ % 2 === 1} />)}
+    </>
+  )}
+</div>
+
+<Lists season={s} />
+
+{seasons.length > 1 && (
+  <nav class="wrap season-nav" aria-label="Seasons">
+    <h2>All seasons</h2>
+    <ul>{[...seasons].sort((a, b) => a.number - b.number).map((x) => <li><a href={seasonPath(x)} aria-current={x === s ? 'page' : undefined}><b>{x.name}</b>{x.status && <span>{statusLabel[x.status]}</span>}</a></li>)}</ul>
+  </nav>
+)}
+{(items.length > 0 || events.length > 0) && <a class="skip-lists" href={items.length ? '#items' : '#events'} hidden>Skip to lists</a>}

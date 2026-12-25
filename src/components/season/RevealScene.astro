@@ -1,0 +1,19 @@
+---
+/** Default scene for items with no special animation. Works with any subset of the fields. */
+import type { Item } from '../../data/seasons';
+import ItemSprite from './ItemSprite.astro';
+interface Props { item: Item; kicker: string }
+const { item, kicker } = Astro.props;
+---
+<section class:list={['scene-s', 'sc-reveal', `theme-${item.theme ?? 'red'}`]} id={item.id} data-scene aria-labelledby={`${item.id}-h`} tabindex="-1">
+  <div class:list={['stage-s', 'reveal-stage', !item.image && 'no-art']}>
+    {item.image && <div class="reveal-art tl" data-flow style="--a:0;--d:.45"><ItemSprite item={item} class="sp-big" /></div>}
+    <div class="reveal-info">
+      <p class="kicker">{kicker}</p>
+      <h2 id={`${item.id}-h`} class="display">{item.name}</h2>
+      {item.description && <p class="lead tl" style="--a:.3;--d:.12">{item.description}</p>}
+      {item.acquisition && <p class="how tl" style="--a:.48;--d:.12"><b>How to get it</b>{item.acquisition.summary}</p>}
+      {item.attributes && <ul class="attrs tl" style="--a:.62;--d:.12">{item.attributes.map((a) => <li>{a}</li>)}</ul>}
+    </div>
+  </div>
+</section>

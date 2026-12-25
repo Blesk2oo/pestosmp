@@ -1,0 +1,16 @@
+---
+/** Status, category, date and time of an event. Anything missing is left out. */
+import { statusLabel, type SeasonEvent } from '../../data/seasons';
+interface Props { event: SeasonEvent }
+const { event: e } = Astro.props;
+---
+<p class="meta">
+  {e.status && <span class:list={['state', `state-${e.status}`]}>{statusLabel[e.status]}</span>}
+  {e.category && <span>{e.category}</span>}
+</p>
+{(e.date || e.time) && (
+  <dl class="when">
+    {e.date && <div><dt>Date</dt><dd class="mono">{e.date}</dd></div>}
+    {e.time && <div><dt>Time</dt><dd class="mono">{e.time}</dd></div>}
+  </dl>
+)}

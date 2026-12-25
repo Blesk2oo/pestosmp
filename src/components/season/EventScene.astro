@@ -1,0 +1,51 @@
+---
+import type { Item, SeasonEvent } from '../../data/seasons';
+import Meta from './Meta.astro';
+import Gallery from './Gallery.astro';
+import ItemSprite from './ItemSprite.astro';
+interface Props { event: SeasonEvent; item?: Item; flip?: boolean }
+const { event: e, item, flip = false } = Astro.props;
+const portal = e.presentation === 'portal' && (e.layers?.length || e.cover);
+const layers = e.layers?.length ? e.layers : e.cover ? [e.cover] : [];
+const srcset = (p: { src: string; small?: string }) => (p.small ? `${p.small} 960w, ${p.src} 1600w` : undefined);
+---
+{portal ? (
+  <section class="scene-s sc-portal" id={e.id} data-scene aria-labelledby={`${e.id}-h`} tabindex="-1">
+    <div class="stage-s portal">
+      <div class="portal-view" data-flow role="img" aria-label={e.cover?.alt ?? e.name}>
+        {layers.map((l, i) => <img class={`pl pl-${i}`} src={l.src} srcset={srcset(l)} sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" alt="" width="1600" height="900" loading="lazy" decoding="async" />)}
+      </div>
+      <p class="portal-pre tl" style="--a:-1;--b:.14" aria-hidden="true">A way opens.</p>
+      <div class="portal-info">
+        <h3 id={`${e.id}-h`} class="portal-name">{e.name}</h3>
+        <p class="lead">{e.summary}</p>
+        <Meta event={e} />
+        {e.participation && <p><b>How to take part.</b> {e.participation}</p>}
+        {e.rewards && <p><b>Rewards.</b> {e.rewards.join(', ')}</p>}
+        {e.notes && <p>{e.notes}</p>}
+      </div>
+    </div>
+    {e.gallery && <div class="wrap"><Gallery pictures={e.gallery} label={`${e.name} pictures`} /></div>}
+  </section>
+) : (
+  <section class:list={['sc-feature', flip && 'flip', !e.cover && 'no-art']} id={e.id} data-scene="pass" aria-labelledby={`${e.id}-h`} tabindex="-1">
+    <div class="wrap feature">
+      {e.cover && (
+        <figure class="feature-art">
+          <img src={e.cover.src} srcset={e.cover.small ? `${e.cover.small} 800w, ${e.cover.src} 1600w` : undefined} sizes="(max-width: 900px) 100vw, 65vw" alt={e.cover.alt} width="1600" height="1000" loading="lazy" decoding="async" />
+          {item && <span class="feature-item"><ItemSprite item={item} /></span>}
+        </figure>
+      )}
+      <div class="feature-text reveal">
+        <h3 id={`${e.id}-h`} class="display">{e.name}</h3>
+        <Meta event={e} />
+        <p class="lead">{e.summary}</p>
+        {e.participation && <p><b>How to take part.</b> {e.participation}</p>}
+        {e.rewards && <p><b>{e.rewards.length > 1 ? 'Rewards' : 'Reward'}.</b> {e.rewards.join(', ')}</p>}
+        {e.notes && <p>{e.notes}</p>}
+        {item && <a class="textlink" href={`#${item.id}`}>See the {item.name}</a>}
+      </div>
+    </div>
+    {e.gallery && <div class="wrap"><Gallery pictures={e.gallery} label={`${e.name} pictures`} /></div>}
+  </section>
+)}

@@ -1,0 +1,14 @@
+---
+/** The animated item from the original Special Items page: frames, enchantment glint, float. */
+import type { Item } from '../../data/seasons';
+interface Props { item: Item; class?: string }
+const { item, class: cls } = Astro.props;
+---
+{item.image && (
+  <span class:list={['sp', cls]} aria-hidden="true">
+    <span class="float">
+      <i class="sprite" style={`--img:url(${item.image});--n:${item.frames ?? 1}`} />
+      {item.effects?.includes('glint') && <i class="glint" style={`--img:url(${item.image})`} />}
+    </span>
+  </span>
+)}

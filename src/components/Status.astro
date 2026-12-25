@@ -1,0 +1,37 @@
+---
+import Copy from './Copy.astro';
+import { server } from '../config/server';
+import '../styles/status.css';
+---
+<section class="status" id="status" aria-labelledby="status-title" tabindex="-1" data-status={server.statusAddress} data-state="loading">
+  <div class="wrap status-grid">
+    <div class="status-main">
+      <h2 id="status-title" class="status-title">Server status</h2>
+      <p class="status-word display" role="status">
+        <span class="status-dot" aria-hidden="true"><i></i><i></i><i></i></span><span data-s="word">Checking</span>
+      </p>
+      <p class="status-note" data-s="note">Asking the server…</p>
+      <noscript><p class="status-note">Live status needs JavaScript. The address below still works.</p></noscript>
+      <div class="status-address">
+        <code class="mono">{server.ip}</code>
+        <Copy text={server.ip} label={`Copy server IP ${server.ip}`} />
+      </div>
+    </div>
+
+    <div class="status-side">
+      <div class="status-players" data-s="players" hidden>
+        <p><strong data-s="online"></strong><span>/ <b data-s="max"></b> players online</span></p>
+      </div>
+      <div class="status-slots" data-s="slots" aria-hidden="true">{Array.from({ length: 20 }, () => <i></i>)}</div>
+      <div class="status-motd" data-s="motdrow" hidden>
+        <img src="/branding/pesto-smp-icon.svg" alt="" width="64" height="64" loading="lazy" />
+        <div><b>{server.name}</b><p data-s="motd"></p></div>
+      </div>
+      <dl class="status-facts">
+        <div data-s="versionrow" hidden><dt>Version</dt><dd data-s="version"></dd></div>
+        <div><dt>Last successful check</dt><dd data-s="checked">Not yet</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+<script>import '../scripts/status.js';</script>

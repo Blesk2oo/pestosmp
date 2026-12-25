@@ -1,0 +1,44 @@
+---
+import { ingredients } from '../../data/ingredients';
+import type { Item } from '../../data/seasons';
+import RecipeGrid from './RecipeGrid.astro';
+import ItemSprite from './ItemSprite.astro';
+interface Props { item: Item; kicker: string }
+const { item, kicker } = Astro.props;
+const tally = new Map<string, number>();
+item.acquisition!.recipe!.flat().forEach((id) => id && tally.set(id, (tally.get(id) ?? 0) + 1));
+const list = [...tally].sort((a, b) => b[1] - a[1]);
+---
+<section class:list={['scene-s', 'sc-craft', `theme-${item.theme ?? 'red'}`]} id={item.id} data-scene aria-labelledby={`${item.id}-h`} tabindex="-1">
+  <div class="stage-s">
+    <div class="craft-bench">
+      <div class="craft-text">
+        <p class="kicker">{kicker}</p>
+        <h2 id={`${item.id}-h`} class="display">{item.name}</h2>
+        <p class="lead">{item.acquisition!.summary}</p>
+        <ul class="tally">
+          {list.map(([id, n], i) => (
+            <li class="tl" style={`--a:${(0.12 + i * 0.13).toFixed(2)};--d:.06`}>
+              <img src={ingredients[id].image} alt="" width="32" height="32" loading="lazy" /><span>{ingredients[id].name}</span><b class="mono">×{n}</b>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="craft-table" data-flow><RecipeGrid item={item} animate /></div>
+    </div>
+
+    <div class="forge" data-flow>
+      {item.effects?.includes('fire') && <i class="forge-fire" aria-hidden="true" />}
+      <div class="forge-art">
+        <ItemSprite item={item} class="sp-big" />
+        {item.effects?.includes('fireball') && <><i class="ball2" aria-hidden="true" /><i class="ball2 b2" aria-hidden="true" /></>}
+        <span class="embers" aria-hidden="true">{Array.from({ length: 10 }, (_, k) => <b style={`--k:${k}`} />)}</span>
+      </div>
+      <div class="forge-info">
+        <p class="forge-name" aria-hidden="true">{item.name}</p>
+        {item.description && <p>{item.description}</p>}
+        {item.attributes && <ul class="attrs">{item.attributes.map((a) => <li>{a}</li>)}</ul>}
+      </div>
+    </div>
+  </div>
+</section>

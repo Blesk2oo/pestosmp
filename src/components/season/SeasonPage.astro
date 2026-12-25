@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../Nav.astro';
+import Footer from '../Footer.astro';
+import SeasonStory from './SeasonStory.astro';
+import type { Season } from '../../data/seasons';
+import '../../styles/seasons.css';
+import '../../styles/story.css';
+interface Props { season: Season }
+const { season } = Astro.props;
+---
+<Base title={`${season.name}: Seasons & Events | Pesto SMP`} description={`${season.name} of Pesto SMP: special items, how to get them, and server events.`}>
+  <script is:inline slot="head">
+    // Chosen before first paint so the layout never jumps.
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches && matchMedia('(min-width: 340px) and (min-height: 480px)').matches)
+      document.documentElement.dataset.story = matchMedia('(min-width: 900px) and (min-height: 600px)').matches ? 'pin' : 'flow';
+  </script>
+  <Nav />
+  <main id="main" class="story-main">
+    <SeasonStory season={season} />
+  </main>
+  <Footer />
+</Base>
+<script>import '../../scripts/story.js';</script>

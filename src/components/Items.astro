@@ -1,0 +1,26 @@
+---
+import type { Season } from '../data/seasons';
+const { season } = Astro.props as { season: Season };
+---
+{(season.items ?? []).map((it, i) => (
+  <article class:list={['item', { flip: i % 2, 'no-art': !it.image }]} id={it.id}>
+    {it.image && (
+      <div class:list={['loot-stage', ...(it.effects ?? []).map((e) => 'fx-' + e)]} aria-hidden="true">
+        {it.effects?.includes('fire') && <i class="flames" />}
+        <div class="float">
+          <i class="sprite" style={`--img:url(${it.image});--n:${it.frames ?? 1}`} />
+          {it.effects?.includes('glint') && <i class="glint" style={`--img:url(${it.image})`} />}
+        </div>
+        {it.effects?.includes('fireball') && <i class="ball" />}
+        {[0,1,2,3,4,5].map((n) => <b style={`--k:${n}`} />)}
+      </div>
+    )}
+    <div class="loot-info reveal">
+      <p class="tag">{[season.name, it.event].filter(Boolean).join(' · ')}</p>
+      <h2 class="display">{it.name}</h2>
+      {it.description && <p>{it.description}</p>}
+      {!it.description && it.acquisition && <p>{it.acquisition.summary}</p>}
+      <ul>{(it.attributes ?? []).map((a) => <li>{a}</li>)}</ul>
+    </div>
+  </article>
+))}
